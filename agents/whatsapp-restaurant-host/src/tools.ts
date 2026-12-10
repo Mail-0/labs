@@ -7,8 +7,8 @@ const RESERVATIONS = 'host_reservations'
 const WAITLIST = 'host_waitlist'
 const Text = Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(200))
 const Party = Schema.Int.check(Schema.isGreaterThan(0))
-const DateInput = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/))
-const TimeInput = Schema.String.check(Schema.isPattern(/^([01]\d|2[0-3]):[0-5]\d$/))
+const DateInput = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/u))
+const TimeInput = Schema.String.check(Schema.isPattern(/^([01]\d|2[0-3]):[0-5]\d$/u))
 const Details = {
   name: Text, party_size: Party, date: DateInput, time: TimeInput,
   notes: Schema.optional(Schema.String.check(Schema.isMaxLength(1000))),
