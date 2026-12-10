@@ -4,7 +4,7 @@ This agent reads a website and answers customers by iMessage or SMS using only t
 
 ## How it is wired
 
-The agent enables the SDK's managed web scraping capability (`scrape: true`, available in `@onkeiki/agents` 0.1.7). Keiki provides `crawl_site`, `web_search`, and `scrape_page`; there is no local crawler, server, HTML parser, or external provider credential to manage.
+The agent enables the SDK's managed web scraping capability (`scrape: true`). Keiki provides `crawl_site`, `web_search`, and `scrape_page`; there is no local crawler, server, HTML parser, or external provider credential to manage.
 
 On the first factual question in each conversation, the prompt tells the agent to crawl `SITE_URL` for readable Markdown (10 pages, depth 2). It answers from that content, reuses results in conversation history, and can search the configured domain and read up to 5 more pages for a question. The prompt restricts evidence and follow-up reads to the exact configured origin, not external sites or subdomains. These are model instructions, not a network-level allowlist; the managed tools themselves can access other public URLs. Do not use this example where a hard network boundary is required.
 

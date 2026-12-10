@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, mock, setSystemTime, test } from 'bun:test'
 import { Effect, Schema } from 'effect'
-import type { ToolContext, ToolDefinition } from '@onkeiki/agents'
+import { toolJsonSchema, type ToolContext, type ToolDefinition } from '@onkeiki/agents'
 import { parseConfig } from './scheduling.js'
 import { CONFIG_SECRET, MAX_ROWS, RestaurantStore } from './storage.js'
 import { bookTable, cancelReservation, changeReservation, checkAvailability, joinWaitlist, leaveWaitlist, listMyReservations, waitlistStatus } from './tools.js'
@@ -56,6 +56,17 @@ beforeEach(() => {
 afterEach(() => {
   globalThis.fetch = originalFetch
   setSystemTime()
+})
+
+test('publishes date and time patterns for reservation tools', () => {
+  for (const tool of [checkAvailability, bookTable, changeReservation]) {
+    expect(toolJsonSchema(tool.input)).toMatchObject({
+      properties: {
+        date: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' },
+        time: { type: 'string', pattern: '^([01]\\d|2[0-3]):[0-5]\\d$' },
+      },
+    })
+  }
 })
 
 describe('shared reservation tools', () => {
