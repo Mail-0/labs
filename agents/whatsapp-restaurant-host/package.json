@@ -8,11 +8,11 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@onkeiki/agents": "^0.1.7",
-    "effect": "^3.14.0"
+    "@onkeiki/agents": "^0.2.0",
+    "effect": "^4.2.1"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.1",
+    "@types/bun": "^1.4.5",
     "typescript": "^7.0.2"
   }
 }

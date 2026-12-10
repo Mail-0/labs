@@ -5,13 +5,13 @@ import { restaurantRuntime, type RestaurantStore } from './storage.js'
 
 const RESERVATIONS = 'host_reservations'
 const WAITLIST = 'host_waitlist'
-const Text = Schema.String.pipe(Schema.minLength(1), Schema.maxLength(200))
-const Party = Schema.Number.pipe(Schema.int(), Schema.positive())
-const DateInput = Schema.String.pipe(Schema.pattern(/^\d{4}-\d{2}-\d{2}$/))
-const TimeInput = Schema.String.pipe(Schema.pattern(/^([01]\d|2[0-3]):[0-5]\d$/))
+const Text = Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(200))
+const Party = Schema.Int.check(Schema.isGreaterThan(0))
+const DateInput = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/))
+const TimeInput = Schema.String.check(Schema.isPattern(/^([01]\d|2[0-3]):[0-5]\d$/))
 const Details = {
   name: Text, party_size: Party, date: DateInput, time: TimeInput,
-  notes: Schema.optional(Schema.String.pipe(Schema.maxLength(1000))),
+  notes: Schema.optional(Schema.String.check(Schema.isMaxLength(1000))),
 }
 type Reservation = {
   id: string; phone: string; name: string; party_size: number; date: string; time: string

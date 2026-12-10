@@ -19,7 +19,7 @@ The waitlist quote is deliberately rough: `ceil((seats ahead + party size) / cap
 
 ## Shared storage and limitations
 
-SDK 0.1.7's `contextEntityStore(ctx)` cloud bridge ignores a supplied tenant key and pins rows to the current guest; a constant such as `restaurant` does **not** create shared storage. Its `userState` is also per guest, and its generated bundle does not expose the platform's agent-wide `ctx.storage` bridge.
+The SDK's `contextEntityStore(ctx)` cloud bridge ignores a supplied tenant key and pins rows to the current guest; a constant such as `restaurant` does **not** create shared storage. Its `userState` is also per guest, and its generated bundle does not expose the platform's agent-wide `ctx.storage` bridge.
 
 Instead, the org API key is synced as the developer secret `KEIKI_STORAGE_API_KEY`. Tools obtain it through `ctx.secrets`, never tool arguments or the prompt, and use the developer API's agent-wide storage. `KEIKI_PLATFORM_URL` (default `https://onkeiki.com`) and `RESTAURANT_HOST_CONFIG` are also synced as secrets so hosted code does not depend on local environment variables. Use HTTPS, except for localhost development.
 

@@ -34,4 +34,11 @@ describe('customer support tools', () => {
   test('rejects blank ticket summaries', () => {
     expect(() => Schema.decodeUnknownSync(createTicket.input)({ summary: '   ' })).toThrow()
   })
+
+  test('trims ticket summaries before checking their length', () => {
+    const decode = Schema.decodeUnknownSync(createTicket.input)
+    const summary = 'a'.repeat(500)
+    expect(decode({ summary: ` ${summary} ` })).toEqual({ summary })
+    expect(() => decode({ summary: 'a'.repeat(501) })).toThrow()
+  })
 })

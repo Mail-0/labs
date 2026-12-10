@@ -9,15 +9,15 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@ai-sdk/mcp": "^2.0.0",
-    "@ai-sdk/openai": "^4.0.121",
-    "@onkeiki/agents": "^0.1.7",
-    "@onkeiki/ai-sdk": "^0.1.8",
-    "ai": "^7.0.0"
+    "@ai-sdk/mcp": "^2.0.113",
+    "@ai-sdk/openai": "^4.0.133",
+    "@onkeiki/agents": "^0.2.0",
+    "@onkeiki/ai-sdk": "^0.1.9",
+    "ai": "^7.1.4"
   },
   "devDependencies": {
     "@types/json-schema": "^7.0.15",
-    "@types/bun": "^1.4.1",
+    "@types/bun": "^1.4.5",
     "typescript": "^7.0.2"
   }
 }

@@ -31,7 +31,7 @@ export const getOrderStatus = defineTool({
 export const createTicket = defineTool({
   name: 'create_ticket',
   description: 'Open a support ticket for this contact after they confirm the issue summary.',
-  input: Schema.Struct({ summary: Schema.Trim.pipe(Schema.minLength(1), Schema.maxLength(500)) }),
+  input: Schema.Struct({ summary: Schema.Trim.check(Schema.isMinLength(1), Schema.isMaxLength(500)) }),
   execute: ({ summary }, { userState }) => Effect.gen(function* () {
     const ticket: typeof Ticket.Type = {
       id: `TKT-${crypto.randomUUID().toUpperCase()}`,
