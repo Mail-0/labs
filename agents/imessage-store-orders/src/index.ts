@@ -1,5 +1,10 @@
 import { createHash } from 'node:crypto'
 import { create, type CapabilityManifest } from '@onkeiki/agents'
+import { capabilities } from '@onkeiki/agents-plugins/capabilities'
+import { guards } from '@onkeiki/agents-plugins/guards'
+import { media } from '@onkeiki/agents-plugins/media'
+import { memory } from '@onkeiki/agents-plugins/memory'
+import { steering } from '@onkeiki/agents-plugins/steering'
 import { storeOrdersPrompt } from './prompt.js'
 
 const env = (name: string): string | undefined => Bun.env[name]?.trim() || undefined
@@ -36,6 +41,19 @@ const shopify = {
 const kit = create({
   apiKey,
   name: env('AGENT_NAME') ?? 'Store Orders',
+  plugins: [
+    memory({ provider: 'supermemory' }),
+    steering({ debounceWindow: '2 seconds', midTurnStrategy: 'interrupt', maxBatch: 5 }),
+    media({
+      audio: { action: 'transcribe' },
+      image: { action: 'describe' },
+      video: { action: 'describe' },
+      document: { action: 'extract' },
+      fallback: '[Unreadable attachment]',
+    }),
+    guards({ promptGuard: true }),
+    capabilities([shopify]),
+  ],
   agent: {
     model: 'openai/gpt-6.1-sol',
     maxSteps: 40,
@@ -43,18 +61,6 @@ const kit = create({
     reasoningEffort: 'low',
     systemPrompt: () => storeOrdersPrompt(storeName, domain),
     tools: [],
-    memory: { enabled: true, provider: 'supermemory' },
-    steering: { debounceWindow: '2 seconds', midTurnStrategy: 'interrupt', maxBatch: 5 },
-    media: {
-      audio: { action: 'transcribe' },
-      image: { action: 'describe' },
-      video: { action: 'describe' },
-      document: { action: 'extract' },
-      fallback: '[Unreadable attachment]',
-    },
-    guards: true,
-    promptGuard: true,
-    capabilities: [shopify],
   },
 })
 

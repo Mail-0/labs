@@ -1,9 +1,9 @@
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
-import { agentConfig } from '../src/config.js'
+import { agentConfig, mcpService } from '../src/config.js'
 
 const config = agentConfig(Bun.env)
-const service = config.agent.capabilities[0].mcp
+const service = mcpService(config)
 const client = new Client({ name: 'labs-imessage-smoke', version: '1.0.0' })
 
 try {

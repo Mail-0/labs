@@ -1,4 +1,6 @@
 import { create } from '@onkeiki/agents'
+import { guards } from '@onkeiki/agents-plugins/guards'
+import { scrape } from '@onkeiki/agents-plugins/scrape'
 import { siteUrl, websitePrompt } from './prompt.js'
 
 const env = (name: string): string | undefined => Bun.env[name]
@@ -12,6 +14,7 @@ const url = siteUrl(env('SITE_URL'))
 const kit = create({
   apiKey,
   name: env('AGENT_NAME') ?? 'Website to Text',
+  plugins: [scrape(), guards({ promptGuard: true })],
   agent: {
     model: 'openai/gpt-6.1-sol',
     maxSteps: 20,
@@ -19,9 +22,6 @@ const kit = create({
     reasoningEffort: 'low',
     systemPrompt: () => websitePrompt(url),
     tools: [],
-    scrape: true,
-    guards: true,
-    promptGuard: true,
   },
 })
 

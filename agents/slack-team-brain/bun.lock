@@ -5,7 +5,7 @@
     "": {
       "name": "@labs/slack-team-brain",
       "dependencies": {
-        "@onkeiki/agents": "0.2.0",
+        "@onkeiki/agents": "^0.3.0",
       },
       "devDependencies": {
         "@types/bun": "^1.4.5",
@@ -14,7 +14,7 @@
     },
   },
   "packages": {
-    "@onkeiki/agents": ["@onkeiki/agents@0.2.0", "", { "peerDependencies": { "effect": "^4.2.1" } }, "sha512-Pclhh2vepw+QM6RKypr7x14Anobw+TK6OqBvorxdI+kN5ZkQ8J0/uw+oOpjU9EVtTJdlktPXXdu0bp7Mnm2WHQ=="],
+    "@onkeiki/agents": ["@onkeiki/agents@0.3.0", "", { "peerDependencies": { "effect": "^4.2.1" } }, "sha512-OfhyljiX1O0kcrTay4JVh7PEtgPl07WIj3PlQN9ABUKS0sKkkziubbEloCZPxNYm7K5U53FYWKXsFxrN4CkeFw=="],
 
     "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
 

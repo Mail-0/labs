@@ -11,7 +11,8 @@
     "smoke": "bun test src/server.test.ts"
   },
   "dependencies": {
-    "@onkeiki/agents": "0.2.0",
+    "@onkeiki/agents": "^0.3.0",
+    "@onkeiki/agents-plugins": "^0.3.0",
     "@onkeiki/channels": "0.1.7"
   },
   "devDependencies": {

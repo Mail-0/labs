@@ -9,7 +9,8 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@onkeiki/agents": "^0.2.0",
+    "@onkeiki/agents": "^0.3.0",
+    "@onkeiki/agents-plugins": "^0.3.0",
     "effect": "^4.2.1"
   },
   "devDependencies": {

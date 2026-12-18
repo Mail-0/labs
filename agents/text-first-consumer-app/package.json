@@ -6,6 +6,12 @@
     "sync": "bun src/index.ts",
     "check-types": "tsc --noEmit"
   },
-  "dependencies": { "@onkeiki/agents": "^0.2.0" },
-  "devDependencies": { "@types/bun": "^1.4.5", "typescript": "^7.0.2" }
+  "dependencies": {
+    "@onkeiki/agents": "^0.3.0",
+    "@onkeiki/agents-plugins": "^0.3.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
 }
