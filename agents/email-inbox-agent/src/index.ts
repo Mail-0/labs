@@ -1,4 +1,9 @@
 import { create } from '@onkeiki/agents'
+import { guards } from '@onkeiki/agents-plugins/guards'
+import { loops } from '@onkeiki/agents-plugins/loops'
+import { media } from '@onkeiki/agents-plugins/media'
+import { memory } from '@onkeiki/agents-plugins/memory'
+import { steering } from '@onkeiki/agents-plugins/steering'
 import { inboxPrompt } from './prompt.js'
 
 const env = (name: string): string | undefined => Bun.env[name]
@@ -11,6 +16,19 @@ if (!apiKey) {
 const kit = create({
   apiKey,
   name: env('AGENT_NAME') ?? 'Inbox',
+  plugins: [
+    memory({ provider: 'supermemory' }),
+    steering({ debounceWindow: '2 seconds', midTurnStrategy: 'interrupt', maxBatch: 5 }),
+    media({
+      audio: { action: 'transcribe' },
+      image: { action: 'describe' },
+      video: { action: 'describe' },
+      document: { action: 'extract' },
+      fallback: '[Unreadable attachment]',
+    }),
+    loops(),
+    guards({ promptGuard: true }),
+  ],
   agent: {
     model: 'openai/gpt-6.1-sol',
     maxSteps: 40,
@@ -18,18 +36,6 @@ const kit = create({
     reasoningEffort: 'low',
     systemPrompt: () => inboxPrompt(env('BUSINESS_CONTEXT')),
     tools: [],
-    memory: { enabled: true, provider: 'supermemory' },
-    steering: { debounceWindow: '2 seconds', midTurnStrategy: 'interrupt', maxBatch: 5 },
-    media: {
-      audio: { action: 'transcribe' },
-      image: { action: 'describe' },
-      video: { action: 'describe' },
-      document: { action: 'extract' },
-      fallback: '[Unreadable attachment]',
-    },
-    loops: { enabled: true },
-    guards: true,
-    promptGuard: true,
   },
 })
 

@@ -1,5 +1,17 @@
 import type { CapabilityManifest } from '@onkeiki/agents'
+import { capabilities } from '@onkeiki/agents-plugins/capabilities'
+import { guards } from '@onkeiki/agents-plugins/guards'
+import { sandbox } from '@onkeiki/agents-plugins/sandbox'
 import { mcpPrompt } from './prompt.js'
+
+export function mcpService(config: ReturnType<typeof agentConfig>) {
+  const initResult = config.plugins
+    .find((plugin) => plugin.id === 'capabilities')
+    ?.init?.({} as never)
+  const cap = initResult && 'config' in initResult ? initResult.config?.capabilities?.[0] : undefined
+  if (!cap || !('mcp' in cap) || !cap.mcp) throw new Error('Expected MCP capability manifest')
+  return cap.mcp
+}
 
 export function agentConfig(env: Record<string, string | undefined>) {
   const endpoint = env.MCP_SERVER_URL ?? 'https://learn.microsoft.com/api/mcp'
@@ -30,6 +42,11 @@ export function agentConfig(env: Record<string, string | undefined>) {
   return {
     name: env.AGENT_NAME ?? 'MCP on iMessage',
     secrets: authenticated ? { MCP_AUTH_VALUE: env.MCP_AUTH_VALUE! } : undefined,
+    plugins: [
+      sandbox({ persistent: true }),
+      guards({ promptGuard: true }),
+      capabilities([capability]),
+    ],
     agent: {
       model: 'openai/gpt-6.1-sol',
       maxSteps: 20,
@@ -37,10 +54,6 @@ export function agentConfig(env: Record<string, string | undefined>) {
       reasoningEffort: 'low' as const,
       systemPrompt: () => mcpPrompt,
       tools: [],
-      sandbox: { enabled: true, persistent: true },
-      guards: true,
-      promptGuard: true,
-      capabilities: [capability],
     },
   }
 }

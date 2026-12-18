@@ -1,4 +1,7 @@
 import { create, type CapabilityManifest } from '@onkeiki/agents'
+import { capabilities } from '@onkeiki/agents-plugins/capabilities'
+import { guards } from '@onkeiki/agents-plugins/guards'
+import { steering } from '@onkeiki/agents-plugins/steering'
 import { appointmentPrompt, calComPrompt } from './prompt.js'
 
 const env = (name: string): string | undefined => Bun.env[name]
@@ -28,6 +31,11 @@ const kit = create({
   apiKey,
   name: env('AGENT_NAME') ?? 'Appointment Booking',
   secrets: { CAL_API_KEY: calApiKey },
+  plugins: [
+    capabilities([calendar]),
+    steering({ debounceWindow: '2 seconds', midTurnStrategy: 'interrupt', maxBatch: 5 }),
+    guards({ promptGuard: true }),
+  ],
   agent: {
     model: 'openai/gpt-6.1-sol',
     maxSteps: 20,
@@ -39,10 +47,6 @@ const kit = create({
       businessHours: env('BUSINESS_HOURS') ?? 'Monday-Friday, 9am-5pm',
     }),
     tools: [],
-    capabilities: [calendar],
-    steering: { debounceWindow: '2 seconds', midTurnStrategy: 'interrupt', maxBatch: 5 },
-    guards: true,
-    promptGuard: true,
   },
 })
 

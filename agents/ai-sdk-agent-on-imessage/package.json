@@ -11,7 +11,8 @@
   "dependencies": {
     "@ai-sdk/mcp": "^2.0.113",
     "@ai-sdk/openai": "^4.0.133",
-    "@onkeiki/agents": "^0.2.0",
+    "@onkeiki/agents": "^0.3.0",
+    "@onkeiki/agents-plugins": "^0.3.0",
     "@onkeiki/ai-sdk": "^0.1.9",
     "ai": "^7.1.4"
   },

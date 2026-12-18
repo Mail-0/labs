@@ -1,4 +1,5 @@
 import { create } from '@onkeiki/agents'
+import { memory } from '@onkeiki/agents-plugins/memory'
 import { assistantPrompt } from './prompt.js'
 
 const apiKey = Bun.env.KEIKI_API_KEY
@@ -10,6 +11,7 @@ if (!apiKey) {
 const kit = create({
   apiKey,
   name: Bun.env.AGENT_NAME ?? 'One Agent Every Channel',
+  plugins: [memory({ provider: 'supermemory' })],
   agent: {
     model: 'openai/gpt-6.1-sol',
     maxSteps: 10,
@@ -17,7 +19,6 @@ const kit = create({
     reasoningEffort: 'low',
     systemPrompt: () => assistantPrompt,
     tools: [],
-    memory: { enabled: true, provider: 'supermemory' },
   },
 })
 

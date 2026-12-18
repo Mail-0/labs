@@ -1,4 +1,5 @@
 import { create } from '@onkeiki/agents'
+import { mcp } from '@onkeiki/agents-plugins/mcp'
 import { systemPrompt } from './prompt.js'
 
 const apiKey = Bun.env.KEIKI_API_KEY
@@ -16,13 +17,13 @@ const kit = create({
     dispatchUrl,
     timeoutMs: '5 minutes',
   },
+  plugins: [mcp()],
   agent: {
     model: Bun.env.OPENROUTER_MODEL ?? 'openai/gpt-4.1-mini',
     maxSteps: 10,
     historyLimit: 40,
     systemPrompt: () => systemPrompt,
     tools: [],
-    mcp: { enabled: true },
   },
 })
 

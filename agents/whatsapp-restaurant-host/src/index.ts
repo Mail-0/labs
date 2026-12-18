@@ -1,4 +1,8 @@
 import { create } from '@onkeiki/agents'
+import { guards } from '@onkeiki/agents-plugins/guards'
+import { media } from '@onkeiki/agents-plugins/media'
+import { memory } from '@onkeiki/agents-plugins/memory'
+import { steering } from '@onkeiki/agents-plugins/steering'
 import { hostPrompt } from './prompt.js'
 import { parseConfig } from './scheduling.js'
 import { CONFIG_SECRET } from './storage.js'
@@ -18,6 +22,18 @@ const kit = create({
     KEIKI_PLATFORM_URL: Bun.env.KEIKI_PLATFORM_URL ?? 'https://onkeiki.com',
     [CONFIG_SECRET]: JSON.stringify(config),
   },
+  plugins: [
+    memory({ provider: 'supermemory' }),
+    steering({ debounceWindow: '2 seconds', midTurnStrategy: 'interrupt', maxBatch: 5 }),
+    media({
+      audio: { action: 'transcribe' },
+      image: { action: 'ignore' },
+      video: { action: 'ignore' },
+      document: { action: 'ignore' },
+      fallback: '[Unreadable attachment]',
+    }),
+    guards({ promptGuard: true }),
+  ],
   agent: {
     model: 'openai/gpt-6.1-sol',
     maxSteps: 40,
@@ -25,17 +41,6 @@ const kit = create({
     reasoningEffort: 'low',
     systemPrompt: () => hostPrompt(config),
     tools,
-    memory: { enabled: true, provider: 'supermemory' },
-    steering: { debounceWindow: '2 seconds', midTurnStrategy: 'interrupt', maxBatch: 5 },
-    media: {
-      audio: { action: 'transcribe' },
-      image: { action: 'ignore' },
-      video: { action: 'ignore' },
-      document: { action: 'ignore' },
-      fallback: '[Unreadable attachment]',
-    },
-    guards: true,
-    promptGuard: true,
   },
 })
 

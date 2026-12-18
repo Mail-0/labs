@@ -1,4 +1,13 @@
 import { create } from '@onkeiki/agents'
+import { browser } from '@onkeiki/agents-plugins/browser'
+import { capabilities } from '@onkeiki/agents-plugins/capabilities'
+import { guards } from '@onkeiki/agents-plugins/guards'
+import { loops } from '@onkeiki/agents-plugins/loops'
+import { media } from '@onkeiki/agents-plugins/media'
+import { memory } from '@onkeiki/agents-plugins/memory'
+import { sandbox } from '@onkeiki/agents-plugins/sandbox'
+import { scrape } from '@onkeiki/agents-plugins/scrape'
+import { steering } from '@onkeiki/agents-plugins/steering'
 import { lovablePrompt } from './prompt.js'
 
 const env = (name: string): string | undefined => Bun.env[name]
@@ -27,6 +36,23 @@ const kit = create({
           LOVABLE_OAUTH_CLIENT_SECRET: clientSecret,
         }
       : undefined,
+  plugins: [
+    memory({ provider: 'supermemory' }),
+    browser(),
+    sandbox({ persistent: true }),
+    steering({ debounceWindow: '2 seconds', midTurnStrategy: 'interrupt', maxBatch: 5 }),
+    media({
+      audio: { action: 'transcribe' },
+      image: { action: 'describe' },
+      video: { action: 'describe' },
+      document: { action: 'extract' },
+      fallback: '[Unreadable attachment]',
+    }),
+    loops(),
+    scrape(),
+    guards({ promptGuard: true }),
+    capabilities([{ slug: 'images', version: '1.1.0' }]),
+  ],
   agent: {
     model: 'openai/gpt-6.1-sol',
     maxSteps: 40,
@@ -34,9 +60,6 @@ const kit = create({
     reasoningEffort: 'low',
     systemPrompt: () => lovablePrompt(contactCard ? { contactCard } : {}),
     tools: [],
-    memory: { enabled: true, provider: 'supermemory' },
-    browser: { enabled: true },
-    sandbox: { enabled: true, persistent: true },
     mcp: {
       enabled: true,
       userConnections: [{
@@ -54,19 +77,6 @@ const kit = create({
         },
       }],
     },
-    steering: { debounceWindow: '2 seconds', midTurnStrategy: 'interrupt', maxBatch: 5 },
-    media: {
-      audio: { action: 'transcribe' },
-      image: { action: 'describe' },
-      video: { action: 'describe' },
-      document: { action: 'extract' },
-      fallback: '[Unreadable attachment]',
-    },
-    loops: { enabled: true },
-    scrape: true,
-    guards: true,
-    promptGuard: true,
-    capabilities: [{ slug: 'images', version: '1.1.0' }],
   },
 })
 

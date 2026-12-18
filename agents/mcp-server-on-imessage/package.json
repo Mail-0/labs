@@ -9,7 +9,8 @@
     "smoke": "bun scripts/smoke.ts"
   },
   "dependencies": {
-    "@onkeiki/agents": "^0.2.0"
+    "@onkeiki/agents": "^0.3.0",
+    "@onkeiki/agents-plugins": "^0.3.0"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
